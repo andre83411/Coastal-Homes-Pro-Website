@@ -17,7 +17,7 @@ export function SiteHeader({ config }: SiteHeaderProps) {
   const quoteLabel = config.callsToAction.primary.label;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-surface shadow-sm">
+    <header className="coastal-glass sticky top-0 z-40 border-b border-border shadow-sm">
       <Container className="flex min-h-20 items-center justify-between gap-4 py-3">
         <Link
           aria-label={`${config.identity.name} home`}

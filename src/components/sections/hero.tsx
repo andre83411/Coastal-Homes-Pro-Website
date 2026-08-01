@@ -8,7 +8,7 @@ export interface HeroProps {
 
 export function Hero({ content, config }: HeroProps) {
   return (
-    <section className="overflow-hidden bg-surface" aria-labelledby="home-hero-title">
+    <section className="coastal-hero overflow-hidden" aria-labelledby="home-hero-title">
       <Container className="grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(28rem,0.9fr)] lg:gap-14 lg:py-20">
         <div className="max-w-3xl">
           {content.isPlaceholder ? <Badge variant="accent">Placeholder content</Badge> : null}

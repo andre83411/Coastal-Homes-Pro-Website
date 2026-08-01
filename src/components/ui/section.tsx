@@ -3,9 +3,9 @@ import type { HTMLAttributes } from "react";
 import { cn } from "@/lib/class-names";
 
 const tones = {
-  page: "bg-page text-body",
-  surface: "bg-surface text-body",
-  muted: "bg-muted-surface text-body",
+  page: "coastal-page text-body",
+  surface: "coastal-surface text-body",
+  muted: "coastal-muted text-body",
   inverse: "bg-inverse-surface text-inverse",
 } as const;
 

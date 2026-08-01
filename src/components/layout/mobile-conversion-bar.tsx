@@ -11,7 +11,7 @@ export function MobileConversionBar({ config }: MobileConversionBarProps) {
   return (
     <nav
       aria-label="Quick contact actions"
-      className="border-b border-border bg-page py-2.5 lg:hidden"
+      className="coastal-surface border-b border-border py-2.5 lg:hidden"
     >
       <Container className="grid grid-cols-2 gap-3">
         <a
