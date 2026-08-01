@@ -21,9 +21,9 @@ test("homepage loads and primary navigation works", async ({ page }) => {
     .click();
 
   await expect(page).toHaveURL(/\/services$/);
-  await expect(page.locator("main h1")).toContainText("services", {
-    ignoreCase: true,
-  });
+  await expect(page.locator("main h1")).toHaveText(
+    businessConfig.pages.services.heading,
+  );
 });
 
 test("service overview and every enabled generated service page load", async ({
@@ -87,9 +87,9 @@ test("telephone targets are valid and quote links reach the form", async ({ page
     expect(target).toMatch(/^tel:\+[1-9]\d{7,14}$/);
   }
 
-  await page.locator('main a[href="/contact"]').first().click();
-  await expect(page).toHaveURL(/\/contact$/);
-  await expect(page.getByRole("heading", { name: "Request a quote" })).toBeVisible();
+  await page.locator('main a[href="/request-a-quote"]').first().click();
+  await expect(page).toHaveURL(/\/request-a-quote$/);
+  await expect(page.getByRole("heading", { name: "Project inquiry" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Send request" })).toBeEnabled();
 });
 
@@ -100,8 +100,8 @@ test("required form fields produce an accessible error summary", async ({ page }
   const summary = page.locator('[role="alert"][tabindex="-1"]');
   await expect(summary).toBeFocused();
   await expect(summary).toContainText("Review the highlighted fields");
-  await expect(summary.getByRole("link")).toHaveCount(7);
-  await expect(page.locator('[aria-invalid="true"]')).toHaveCount(7);
+  await expect(summary.getByRole("link")).toHaveCount(9);
+  await expect(page.locator('[aria-invalid="true"]')).toHaveCount(9);
   await expect(page.getByLabel(/Name.*required/)).toHaveAttribute(
     "aria-describedby",
     /contact-name-error/,
@@ -124,6 +124,8 @@ test("valid development form submission uses a mocked safe success state", async
   await page.getByLabel(/Preferred contact method.*required/).selectOption("email");
   await page.getByLabel(/Service requested.*required/).selectOption(enabledServices[0].slug);
   await page.getByLabel(/City or postal code.*required/).fill("Test City");
+  await page.getByLabel(/Property type.*required/).selectOption("single-family-home");
+  await page.getByLabel(/Related to selling or listing.*required/).selectOption("no");
   await page
     .getByLabel(/Project description.*required/)
     .fill("This is a safe automated test project description.");
@@ -199,6 +201,7 @@ test("public routes have no broken internal links or console errors", async ({ p
       ? ["/service-areas"]
       : []),
     "/contact",
+    "/request-a-quote",
     "/contact/thank-you",
     "/privacy",
     "/terms",

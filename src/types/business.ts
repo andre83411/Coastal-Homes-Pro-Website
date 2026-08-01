@@ -272,11 +272,13 @@ export interface Project {
   slug: string;
   title: string;
   summary: string;
+  serviceCategory?: string;
   serviceSlug?: string;
   locationLabel?: string;
   images: readonly ImageAsset[];
   beforeAfter?: BeforeAfterImages;
   completedAt?: string;
+  ownerApprovedTestimonial?: Testimonial;
   isPlaceholder: boolean;
 }
 

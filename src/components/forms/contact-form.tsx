@@ -37,6 +37,8 @@ const knownFields = new Set<ContactFormFieldName>([
   "preferredContactMethod",
   "service",
   "location",
+  "propertyType",
+  "listingRelated",
   "description",
   "timeline",
   "budget",
@@ -232,6 +234,24 @@ export function ContactForm({ testMode, endpoint, services }: ContactFormProps) 
         </FormField>
         <FormField description="A general city or postal code is enough for the initial request." error={fieldError("location")} id="contact-location" label="City or postal code" required>
           <input aria-describedby={describedBy("contact-location", true, fieldError("location"))} aria-invalid={Boolean(fieldError("location"))} autoComplete="postal-code" className={inputClass} id="contact-location" maxLength={contactFormLimits.location} name="location" required type="text" />
+        </FormField>
+        <FormField error={fieldError("propertyType")} id="contact-property-type" label="Property type" required>
+          <select aria-describedby={describedBy("contact-property-type", false, fieldError("propertyType"))} aria-invalid={Boolean(fieldError("propertyType"))} className={inputClass} defaultValue="" id="contact-property-type" name="propertyType" required>
+            <option disabled value="">Choose a property type</option>
+            <option value="single-family-home">Single-family home</option>
+            <option value="condominium">Condominium</option>
+            <option value="townhome">Townhome</option>
+            <option value="rental-property">Rental or investment property</option>
+            <option value="other-residential">Other residential property</option>
+          </select>
+        </FormField>
+        <FormField error={fieldError("listingRelated")} id="contact-listing-related" label="Related to selling or listing?" required>
+          <select aria-describedby={describedBy("contact-listing-related", false, fieldError("listingRelated"))} aria-invalid={Boolean(fieldError("listingRelated"))} className={inputClass} defaultValue="" id="contact-listing-related" name="listingRelated" required>
+            <option disabled value="">Choose an option</option>
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+            <option value="unsure">Unsure</option>
+          </select>
         </FormField>
         <FormField error={fieldError("timeline")} id="contact-timeline" label="Preferred timeline">
           <select aria-describedby={describedBy("contact-timeline", false, fieldError("timeline"))} aria-invalid={Boolean(fieldError("timeline"))} className={inputClass} defaultValue="" id="contact-timeline" name="timeline">

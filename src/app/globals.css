@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --brand-primary: #1d4ed8;
-  --brand-secondary: #0f172a;
-  --brand-accent: #f59e0b;
-  --surface-page: #f8fafc;
+  --brand-primary: #06666a;
+  --brand-secondary: #0b2d42;
+  --brand-accent: #d7b98e;
+  --surface-page: #f7faf9;
   --surface-default: #ffffff;
-  --surface-muted: #e2e8f0;
-  --surface-inverse: #0f172a;
-  --text-primary: #0f172a;
-  --text-muted: #475569;
+  --surface-muted: #e5f3f1;
+  --surface-inverse: #0b2d42;
+  --text-primary: #102a35;
+  --text-muted: #49636a;
   --text-inverse: #ffffff;
-  --text-link: #1d4ed8;
+  --text-link: #06666a;
   --color-border-token: color-mix(in srgb, var(--text-primary) 18%, transparent);
   --color-focus-token: #c026d3;
 

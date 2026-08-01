@@ -31,14 +31,14 @@ function formatDays(hours: BusinessHours) {
   return `${labels[0]}–${labels.at(-1)}`;
 }
 
-export default function ContactPage() {
+export function ContactPage({ quoteMode = false }: { quoteMode?: boolean } = {}) {
   const areaSummary = businessConfig.serviceAreas.map((area) => area.name).join(", ");
   const formSettings = getContactFormSettings(businessConfig.integrations);
   const enabledServices = businessConfig.services.filter((service) => service.enabled);
   const showForm = businessConfig.features.showContactForm;
   return (
     <main id="main-content" tabIndex={-1}>
-      <PageIntro breadcrumbs={[{ label: "Home", href: "/" }, { label: "Contact" }]} content={businessConfig.pages.contact} currentPath="/contact" />
+      <PageIntro breadcrumbs={[{ label: "Home", href: "/" }, { label: quoteMode ? "Request a quote" : "Contact" }]} content={businessConfig.pages.contact} currentPath={quoteMode ? "/request-a-quote" : "/contact"} />
       <Section tone="page">
         <Container className={showForm ? "grid gap-8 lg:grid-cols-[0.85fr_1.15fr]" : "max-w-3xl"}>
           <div className="grid content-start gap-6">
@@ -95,3 +95,5 @@ export default function ContactPage() {
     </main>
   );
 }
+
+export default ContactPage;

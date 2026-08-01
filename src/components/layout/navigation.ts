@@ -21,6 +21,7 @@ export function getPrimaryNavigation(config: BusinessConfig): readonly Navigatio
   }
 
   items.push({ href: "/contact", label: "Contact" });
+  items.push({ href: "/request-a-quote", label: "Request a Quote" });
 
   return items;
 }
@@ -29,6 +30,7 @@ export const footerNavigation = [
   { href: "/services", label: "Services" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
+  { href: "/request-a-quote", label: "Request a Quote" },
   { href: "/privacy", label: "Privacy" },
   { href: "/terms", label: "Terms" },
 ] as const satisfies readonly NavigationItem[];

@@ -17,6 +17,7 @@ export function createSitemap(
     { url: getUrl("/about"), changeFrequency: "yearly", priority: 0.6 },
     { url: getUrl("/services"), changeFrequency: "monthly", priority: 0.9 },
     { url: getUrl("/contact"), changeFrequency: "yearly", priority: 0.8 },
+    { url: getUrl("/request-a-quote"), changeFrequency: "yearly", priority: 0.9 },
   ];
 
   if (config.features.showProjects && config.projects.length > 0) {

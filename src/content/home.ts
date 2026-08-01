@@ -2,80 +2,30 @@ import type { HomepageContent } from "@/types/business";
 
 export const homepage = {
   hero: {
-    eyebrow: "[PLACEHOLDER] Local property care",
-    heading: "[PLACEHOLDER] Home repairs and property maintenance",
-    description:
-      "[PLACEHOLDER] Replace this with a direct, client-approved summary of the work offered and who the business serves.",
-    serviceAreaLabel:
-      "[PLACEHOLDER SERVICE AREA] Replace with verified cities, counties, or region",
-    image: {
-      src: "/images/brand/placeholder-home-service-hero.webp",
-      alt: "Placeholder image of a home-service technician preparing tools beside a work van",
-      width: 1821,
-      height: 864,
-      isPlaceholder: true,
-      focalPoint: { x: 68, y: 50 },
-    },
+    eyebrow: "Elevate Every Space.",
+    heading: "Stage, refresh, and prepare the spaces that matter",
+    description: "Coastal Homes Pro offers practical support for residential staging, organization, painting, wallpaper, finish details, and light cosmetic improvements.",
+    serviceAreaLabel: "Service area confirmation pending — ask whether your property is currently covered.",
     isPlaceholder: true,
   },
   trustItems: [
-    {
-      title: "[PLACEHOLDER] Clear communication",
-      detail: "Replace with an accurate, client-approved service commitment.",
-      isPlaceholder: true,
-    },
-    {
-      title: "[PLACEHOLDER] Respectful service",
-      detail: "Replace with a verified description of the client’s approach.",
-      isPlaceholder: true,
-    },
-    {
-      title: "[PLACEHOLDER] Practical next steps",
-      detail: "Replace with the client’s real quote or appointment process.",
-      isPlaceholder: true,
-    },
+    { title: "For homeowners", detail: "Plan a focused room refresh or cosmetic property improvement.", isPlaceholder: true },
+    { title: "For sellers", detail: "Discuss staging, decluttering, painting, and pre-listing punch-list needs.", isPlaceholder: true },
+    { title: "For property investors", detail: "Explore practical updates for a sale or rental property.", isPlaceholder: true },
   ],
   benefits: [
-    {
-      title: "[PLACEHOLDER] Straightforward planning",
-      description:
-        "Explain how the client sets expectations about scope, timing, and communication.",
-      isPlaceholder: true,
-    },
-    {
-      title: "[PLACEHOLDER] Service centered on the property",
-      description:
-        "Describe a real, verified way the client protects and respects customer property.",
-      isPlaceholder: true,
-    },
-    {
-      title: "[PLACEHOLDER] A clear path to follow-up",
-      description:
-        "State how customers can ask questions or discuss next steps after service.",
-      isPlaceholder: true,
-    },
+    { title: "Practical service categories", description: "Bring staging, finishes, and cosmetic preparation into one project conversation.", isPlaceholder: true },
+    { title: "Interior-focused approach", description: "Prioritize the visible details that affect how a residential space feels and presents.", isPlaceholder: true },
+    { title: "Scope confirmed before scheduling", description: "Share the property and project details so service fit, coverage, and next steps can be confirmed.", isPlaceholder: true },
   ],
   processSteps: [
-    {
-      title: "[PLACEHOLDER] Tell us what you need",
-      description: "Replace with the client’s verified inquiry and intake process.",
-      isPlaceholder: true,
-    },
-    {
-      title: "[PLACEHOLDER] Review the next step",
-      description: "Explain how the client evaluates the request or prepares an estimate.",
-      isPlaceholder: true,
-    },
-    {
-      title: "[PLACEHOLDER] Schedule the work",
-      description: "Describe the client’s actual scheduling and service workflow.",
-      isPlaceholder: true,
-    },
+    { title: "Describe the property", description: "Share the city or ZIP code, property type, desired service, and current condition.", isPlaceholder: true },
+    { title: "Review the scope", description: "Coastal Homes Pro can confirm whether the request, location, and timing are a fit.", isPlaceholder: true },
+    { title: "Plan the next step", description: "Scheduling, estimating, and project expectations will be confirmed directly with the business.", isPlaceholder: true },
   ],
   finalCallToAction: {
-    heading: "[PLACEHOLDER] Ready to discuss your project?",
-    description:
-      "[PLACEHOLDER] Replace with a concise, accurate invitation to request a quote or call the business.",
+    heading: "Ready to improve or prepare your space?",
+    description: "Request a quote with the basic project details, or call Coastal Homes Pro to discuss service fit.",
     isPlaceholder: true,
   },
 } as const satisfies HomepageContent;

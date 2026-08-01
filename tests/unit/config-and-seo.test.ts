@@ -46,10 +46,10 @@ describe("business configuration and SEO helpers", () => {
   });
 
   it("creates canonical URLs and formatted page titles", () => {
-    assert.equal(getCanonicalUrl("/services"), "https://example.com/services");
+    assert.equal(getCanonicalUrl("/services"), "https://coastalhomesprochp.com/services");
     assert.equal(
       formatPageTitle("Services"),
-      "Services | [PLACEHOLDER] Example Home Services",
+      "Services | Coastal Homes Pro",
     );
   });
 
@@ -80,7 +80,7 @@ describe("business configuration and SEO helpers", () => {
     assert.equal(serviceData?.["@type"], "Service");
     assert.equal(
       serviceData?.url,
-      `https://example.com/services/${service.slug}`,
+      `https://coastalhomesprochp.com/services/${service.slug}`,
     );
   });
 
@@ -96,9 +96,8 @@ describe("business configuration and SEO helpers", () => {
       "https://configured-client.example/about",
       "https://configured-client.example/services",
       "https://configured-client.example/contact",
-      "https://configured-client.example/services/placeholder-home-repairs",
-      "https://configured-client.example/services/placeholder-property-maintenance",
-      "https://configured-client.example/services/placeholder-project-support",
+      "https://configured-client.example/request-a-quote",
+      ...businessConfig.services.map((service) => `https://configured-client.example/services/${service.slug}`),
     ]);
     assert.equal(createSitemap(indexableConfig, false).length, 0);
   });

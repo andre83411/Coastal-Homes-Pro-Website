@@ -8,8 +8,10 @@ function validFormData() {
   data.set("name", "Test Visitor");
   data.set("email", "visitor@example.test");
   data.set("preferredContactMethod", "email");
-  data.set("service", "placeholder-home-repairs");
+  data.set("service", "home-staging-organization");
   data.set("location", "Test City");
+  data.set("propertyType", "single-family-home");
+  data.set("listingRelated", "no");
   data.set("description", "A sufficiently detailed test project description.");
   data.set("consent", "yes");
   return data;

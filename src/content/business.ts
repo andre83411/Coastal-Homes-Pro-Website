@@ -8,89 +8,45 @@ import { testimonials } from "@/content/testimonials";
 import { validateBusinessConfig } from "@/lib/validate-business-config";
 import type { BusinessConfig } from "@/types/business";
 
-const placeholderBusinessConfig = {
+// Flyer-derived identity, contact, and service information remains provisional
+// until an authorized business representative confirms it.
+const coastalHomesProConfig = {
   contentStatus: "placeholder",
   identity: {
-    name: "[PLACEHOLDER] Example Home Services",
-    legalName: "[PLACEHOLDER] Example Home Services LLC",
-    tagline: "[PLACEHOLDER] Helpful service for the work your property needs",
-    shortDescription:
-      "[PLACEHOLDER] Replace this text with a short, accurate description of the client's business.",
-    longDescription:
-      "[PLACEHOLDER] Replace this text with an original, client-approved description covering the business, customers served, and approach to service.",
-    logo: {
-      src: "/images/brand/placeholder-logo.svg",
-      alt: "Placeholder logo for Example Home Services",
-      width: 320,
-      height: 96,
-      isPlaceholder: true,
-    },
+    name: "Coastal Homes Pro",
+    tagline: "Elevate Every Space.",
+    shortDescription: "Residential staging, painting, finish work, and light cosmetic property improvements.",
+    longDescription: "Coastal Homes Pro presents a practical mix of home staging, organization, painting, wallpaper, finish carpentry, decorative upgrades, and light renovation support for residential properties.",
+    logo: { src: "/images/brand/placeholder-logo.svg", alt: "Temporary Coastal Homes Pro text logo pending approval of the original logo", width: 320, height: 96, isPlaceholder: true },
     team: [],
   },
   contact: {
-    phone: "+12025550123",
-    phoneDisplay: "(202) 555-0123 [PLACEHOLDER]",
-    email: "hello@example.com",
-    websiteUrl: "https://example.com",
+    phone: "+19414471053",
+    phoneDisplay: "(941) 447-1053",
+    email: "coastalhomespro@gmail.com",
+    websiteUrl: "https://coastalhomesprochp.com",
     preferredContactMethod: "form",
   },
-  hours: [
-    {
-      days: ["monday", "tuesday", "wednesday", "thursday", "friday"],
-      opens: "08:00",
-      closes: "17:00",
-      closed: false,
-      label: "[PLACEHOLDER] Weekday hours",
-      isPlaceholder: true,
-    },
-    {
-      days: ["saturday", "sunday"],
-      closed: true,
-      label: "[PLACEHOLDER] Closed",
-      isPlaceholder: true,
-    },
-  ],
+  hours: [{ days: ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"], closed: true, label: "Hours not yet confirmed", isPlaceholder: true }],
   services,
-  featuredServiceSlugs: [
-    "placeholder-home-repairs",
-    "placeholder-property-maintenance",
-    "placeholder-project-support",
-  ],
+  featuredServiceSlugs: ["home-staging-organization", "painting-wall-finishes", "finish-carpentry-upgrades", "light-renovation-property-preparation"],
   serviceAreas: [],
   freeEstimatesAvailable: false,
   emergencyServiceAvailable: false,
   financingAvailable: false,
-  credentials: {
-    associations: [],
-  },
+  credentials: { associations: [] },
   branding: {
-    primaryColor: "#1d4ed8",
-    secondaryColor: "#0f172a",
-    accentColor: "#f59e0b",
-    backgrounds: {
-      page: "#f8fafc",
-      surface: "#ffffff",
-      muted: "#e2e8f0",
-      inverse: "#0f172a",
-    },
-    text: {
-      primary: "#0f172a",
-      muted: "#475569",
-      inverse: "#ffffff",
-      link: "#1d4ed8",
-    },
+    primaryColor: "#06666a",
+    secondaryColor: "#0b2d42",
+    accentColor: "#d7b98e",
+    backgrounds: { page: "#f7faf9", surface: "#ffffff", muted: "#e5f3f1", inverse: "#0b2d42" },
+    text: { primary: "#102a35", muted: "#49636a", inverse: "#ffffff", link: "#06666a" },
   },
   social: {},
   reputation: {},
   callsToAction: {
-    primary: {
-      label: "[PLACEHOLDER] Request service",
-      href: "/contact",
-    },
-    secondary: {
-      label: "[PLACEHOLDER] View services",
-      href: "/services",
-    },
+    primary: { label: "Request a quote", href: "/request-a-quote" },
+    secondary: { label: "Call (941) 447-1053", href: "tel:+19414471053", accessibleLabel: "Call Coastal Homes Pro at (941) 447-1053" },
   },
   guarantees: [],
   statistics: [],
@@ -113,29 +69,15 @@ const placeholderBusinessConfig = {
   faqs,
   integrations: {},
   seo: {
-    siteUrl: "https://example.com",
-    defaultTitle: "[PLACEHOLDER] Example Home Services",
-    titleTemplate: "%s | [PLACEHOLDER] Example Home Services",
-    defaultDescription:
-      "[PLACEHOLDER] Replace this with an accurate search description for the client's business.",
+    siteUrl: "https://coastalhomesprochp.com",
+    defaultTitle: "Coastal Homes Pro | Staging, Painting & Finish Work",
+    titleTemplate: "%s | Coastal Homes Pro",
+    defaultDescription: "Explore provisional service information for Coastal Homes Pro, including staging, painting, wallpaper, finish carpentry, and light cosmetic property improvements.",
     locale: "en_US",
-    socialSharing: {
-      title: "[PLACEHOLDER] Example Home Services",
-      description:
-        "[PLACEHOLDER] Replace this with an accurate social sharing description.",
-    },
-    indexing: {
-      allowIndexing: false,
-      allowFollowing: false,
-      blockPreviewDeployments: true,
-    },
-    localBusiness: {
-      schemaType: "HomeAndConstructionBusiness",
-      locationModel: "service-area",
-    },
+    socialSharing: { title: "Coastal Homes Pro", description: "Elevate Every Space. Quality. Style. Craftsmanship." },
+    indexing: { allowIndexing: false, allowFollowing: false, blockPreviewDeployments: true },
+    localBusiness: { schemaType: "HomeAndConstructionBusiness", locationModel: "service-area" },
   },
 } as const satisfies BusinessConfig;
 
-export const businessConfig: BusinessConfig = validateBusinessConfig(
-  placeholderBusinessConfig,
-);
+export const businessConfig: BusinessConfig = validateBusinessConfig(coastalHomesProConfig);

@@ -4,6 +4,7 @@ export const contactFormLimits = {
   telephone: 30,
   service: 100,
   location: 100,
+  propertyType: 100,
   description: 2000,
   timeline: 100,
   budget: 100,
@@ -16,6 +17,8 @@ export type ContactFormFieldName =
   | "preferredContactMethod"
   | "service"
   | "location"
+  | "propertyType"
+  | "listingRelated"
   | "description"
   | "timeline"
   | "budget"
@@ -40,6 +43,8 @@ export function validateContactForm(formData: FormData): ContactFormErrors {
   const preferredContactMethod = value(formData, "preferredContactMethod");
   const service = value(formData, "service");
   const location = value(formData, "location");
+  const propertyType = value(formData, "propertyType");
+  const listingRelated = value(formData, "listingRelated");
   const description = value(formData, "description");
   const timeline = value(formData, "timeline");
   const budget = value(formData, "budget");
@@ -58,6 +63,9 @@ export function validateContactForm(formData: FormData): ContactFormErrors {
   else if (service.length > contactFormLimits.service) errors.service = "Choose a valid service.";
   if (!location) errors.location = "Enter a city or postal code.";
   else if (location.length > contactFormLimits.location) errors.location = `Keep the location under ${contactFormLimits.location} characters.`;
+  if (!propertyType) errors.propertyType = "Choose a property type.";
+  else if (propertyType.length > contactFormLimits.propertyType) errors.propertyType = "Choose a valid property type.";
+  if (!new Set(["yes", "no", "unsure"]).has(listingRelated)) errors.listingRelated = "Choose whether this project relates to selling or listing a property.";
   if (description.length < 20) errors.description = "Describe the project using at least 20 characters.";
   else if (description.length > contactFormLimits.description) errors.description = `Keep the description under ${contactFormLimits.description} characters.`;
   if (timeline.length > contactFormLimits.timeline) errors.timeline = `Keep the timeline under ${contactFormLimits.timeline} characters.`;
