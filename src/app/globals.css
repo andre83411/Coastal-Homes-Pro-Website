@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+:root {
+  --brand-primary: #1d4ed8;
+  --brand-secondary: #0f172a;
+  --brand-accent: #f59e0b;
+  --surface-page: #f8fafc;
+  --surface-default: #ffffff;
+  --surface-muted: #e2e8f0;
+  --surface-inverse: #0f172a;
+  --text-primary: #0f172a;
+  --text-muted: #475569;
+  --text-inverse: #ffffff;
+  --text-link: #1d4ed8;
+  --color-border-token: color-mix(in srgb, var(--text-primary) 18%, transparent);
+  --color-focus-token: #c026d3;
+
+  --font-body-family:
+    Arial, Helvetica, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  --font-heading-family: var(--font-body-family);
+
+  --space-section-sm: 2.5rem;
+  --space-section-md: 3.5rem;
+  --space-section-lg: 5.5rem;
+  --container-wide: 80rem;
+  --container-content: 64rem;
+  --container-narrow: 48rem;
+
+  --radius-control-token: 0.625rem;
+  --radius-card-token: 1rem;
+  --radius-media-token: 1.25rem;
+  --shadow-card-token: 0 1px 2px rgb(15 23 42 / 8%), 0 8px 24px rgb(15 23 42 / 8%);
+  --shadow-raised-token: 0 12px 32px rgb(15 23 42 / 16%);
+}
+
+@theme inline {
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-secondary: var(--brand-secondary);
+  --color-brand-accent: var(--brand-accent);
+  --color-page: var(--surface-page);
+  --color-surface: var(--surface-default);
+  --color-muted-surface: var(--surface-muted);
+  --color-inverse-surface: var(--surface-inverse);
+  --color-body: var(--text-primary);
+  --color-muted: var(--text-muted);
+  --color-inverse: var(--text-inverse);
+  --color-link: var(--text-link);
+  --color-border: var(--color-border-token);
+  --color-focus: var(--color-focus-token);
+  --font-sans: var(--font-body-family);
+  --font-heading: var(--font-heading-family);
+  --radius-control: var(--radius-control-token);
+  --radius-card: var(--radius-card-token);
+  --radius-media: var(--radius-media-token);
+  --shadow-card: var(--shadow-card-token);
+  --shadow-raised: var(--shadow-raised-token);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--surface-page);
+  color: var(--text-primary);
+  scroll-behavior: smooth;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100dvh;
+  margin: 0;
+  background: var(--surface-page);
+  color: var(--text-primary);
+  font-family: var(--font-body-family);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading-family);
+}
+
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin-block-start: 0;
+}
+
+a:not([class]) {
+  color: var(--text-link);
+  font-weight: 700;
+  text-decoration-line: underline;
+  text-decoration-thickness: 0.125em;
+  text-underline-offset: 0.2em;
+}
+
+a:not([class]):hover {
+  text-decoration: none;
+}
+
+:where(a, button, input, select, summary, textarea):focus-visible {
+  border-radius: var(--radius-control-token);
+  outline: 3px solid var(--color-focus-token);
+  outline-offset: 3px;
+}
+
+:where(input, select, textarea) {
+  width: 100%;
+  min-height: 3rem;
+  border: 1px solid var(--color-border-token);
+  border-radius: var(--radius-control-token);
+  background: var(--surface-default);
+  color: var(--text-primary);
+  font: inherit;
+  line-height: 1.5;
+  padding: 0.75rem 0.875rem;
+}
+
+:where(input, select, textarea)::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+:where(input, select, textarea):disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+.mobile-menu-dialog::backdrop {
+  background: rgb(15 23 42 / 68%);
+}
+
+::selection {
+  background: var(--brand-accent);
+  color: var(--brand-secondary);
+}
+
+@media (min-width: 40rem) {
+  body {
+    font-size: 1.125rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
