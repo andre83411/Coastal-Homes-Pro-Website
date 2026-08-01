@@ -230,6 +230,7 @@ export interface HomeProcessStep {
 }
 
 export interface HomeCallToActionContent {
+  accent?: string;
   heading: string;
   description: string;
   isPlaceholder: boolean;

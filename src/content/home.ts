@@ -24,6 +24,7 @@ export const homepage = {
     { title: "Plan the next step", description: "Scheduling, estimating, and project expectations will be confirmed directly with the business.", isPlaceholder: true },
   ],
   finalCallToAction: {
+    accent: "Quality. Style. Craftsmanship.",
     heading: "Ready to improve or prepare your space?",
     description: "Request a quote with the basic project details, or call Coastal Homes Pro to discuss service fit.",
     isPlaceholder: true,

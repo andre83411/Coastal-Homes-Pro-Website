@@ -20,9 +20,10 @@
   --color-focus-token: #c026d3;
 
   --font-body-family:
-    Arial, Helvetica, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    var(--font-montserrat), Arial, Helvetica, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     "Segoe UI", sans-serif;
   --font-heading-family: var(--font-body-family);
+  --font-script-family: var(--font-allura), "Brush Script MT", cursive;
 
   --space-section-sm: 2.5rem;
   --space-section-md: 3.5rem;
@@ -117,6 +118,11 @@ body {
 .coastal-glass {
   background: rgb(255 255 255 / 90%);
   backdrop-filter: blur(14px);
+}
+
+.font-script {
+  font-family: var(--font-script-family);
+  font-weight: 400;
 }
 
 h1,

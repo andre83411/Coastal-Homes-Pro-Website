@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { Allura, Montserrat } from "next/font/google";
 
 import { businessConfig } from "@/content";
 import { Analytics } from "@/components/analytics";
@@ -20,6 +21,19 @@ import "./globals.css";
 
 export const metadata: Metadata = createRootMetadata();
 
+const montserrat = Montserrat({
+  display: "swap",
+  subsets: ["latin"],
+  variable: "--font-montserrat",
+});
+
+const allura = Allura({
+  display: "swap",
+  subsets: ["latin"],
+  variable: "--font-allura",
+  weight: "400",
+});
+
 type RootLayoutProps = Readonly<{
   children: ReactNode;
 }>;
@@ -27,6 +41,7 @@ type RootLayoutProps = Readonly<{
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html
+      className={`${montserrat.variable} ${allura.variable}`}
       data-scroll-behavior="smooth"
       lang={businessConfig.seo.locale.replace("_", "-")}
     >

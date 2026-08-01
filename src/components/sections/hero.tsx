@@ -12,7 +12,7 @@ export function Hero({ content, config }: HeroProps) {
       <Container className="grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(28rem,0.9fr)] lg:gap-14 lg:py-20">
         <div className="max-w-3xl">
           {content.isPlaceholder ? <Badge variant="accent">Placeholder content</Badge> : null}
-          <p className="mt-5 text-sm font-extrabold uppercase tracking-[0.12em] text-brand-primary sm:text-base">
+          <p className="font-script mt-5 text-4xl leading-none text-brand-primary sm:text-5xl">
             {content.eyebrow}
           </p>
           <Heading as="h1" className="mt-3" id="home-hero-title" level="display">

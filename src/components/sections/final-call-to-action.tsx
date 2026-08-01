@@ -11,7 +11,12 @@ export function FinalCallToAction({ config, content }: FinalCallToActionProps) {
     <Section aria-labelledby="final-cta-title" tone="inverse" spacing="spacious">
       <Container className="text-center" width="content">
         {content.isPlaceholder ? <Badge variant="inverse">Placeholder content</Badge> : null}
-        <Heading className="mt-5 text-inverse" id="final-cta-title">{content.heading}</Heading>
+        {content.accent ? (
+          <p className="font-script mt-5 text-4xl leading-none text-brand-accent sm:text-5xl">
+            {content.accent}
+          </p>
+        ) : null}
+        <Heading className={content.accent ? "mt-3 text-inverse" : "mt-5 text-inverse"} id="final-cta-title">{content.heading}</Heading>
         <p className="mx-auto mt-5 max-w-2xl text-lg text-white/80">{content.description}</p>
         <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <ButtonLink analyticsEvent="quote_click" className="w-full sm:w-auto" href={config.callsToAction.primary.href} size="large">{config.callsToAction.primary.label}</ButtonLink>
