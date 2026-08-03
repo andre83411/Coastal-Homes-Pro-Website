@@ -21,9 +21,9 @@ const coastalHomesProConfig = {
     team: [],
   },
   contact: {
-    phone: "+19414471053",
-    phoneDisplay: "(941) 447-1053",
-    email: "coastalhomespro@gmail.com",
+    phone: "+12025550123",
+    phoneDisplay: "(202) 555-0123 [PLACEHOLDER]",
+    email: "hello@example.com",
     websiteUrl: "https://coastalhomesprochp.com",
     preferredContactMethod: "form",
   },
@@ -46,7 +46,7 @@ const coastalHomesProConfig = {
   reputation: {},
   callsToAction: {
     primary: { label: "Request a quote", href: "/request-a-quote" },
-    secondary: { label: "Call (941) 447-1053", href: "tel:+19414471053", accessibleLabel: "Call Coastal Homes Pro at (941) 447-1053" },
+    secondary: { label: "Call (202) 555-0123 [PLACEHOLDER]", href: "tel:+12025550123", accessibleLabel: "Call Coastal Homes Pro at placeholder number (202) 555-0123" },
   },
   guarantees: [],
   statistics: [],
